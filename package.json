@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "postbuild": "cp dist/index.html dist/404.html",
-    "test": "node --experimental-strip-types --test scripts/canvas.test.ts"
+    "test": "node --experimental-strip-types --test scripts/canvas.test.ts",
+    "build:prelive": "npm run build -- --mode prelive",
+    "deploy:prelive": "bash ops/deploy-prelive.sh"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",

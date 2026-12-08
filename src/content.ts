@@ -42,7 +42,7 @@ export const cards: Card[] = [
     id: 'studio', title: 'AugustRoosi', category: 'Disain ja arendus',
     x: 340, y: 85, width: 335, height: 248,
     description: 'Minu ja Arabella disaini- ja arendustiim Tartus. Ehitame veebilehti, rakendusi ja igapäevast tööd lihtsustavaid erilahendusi.',
-    url: 'https://augustroosi.ee', linkLabel: 'Ava stuudio veebileht',
+    url: import.meta.env.MODE === 'prelive' ? 'https://pisuhand.tail92e670.ts.net:8443' : 'https://augustroosi.ee', linkLabel: 'Ava stuudio veebileht',
   },
   {
     id: 'portrait', title: 'Minust', category: 'Arendaja · Tartu',
