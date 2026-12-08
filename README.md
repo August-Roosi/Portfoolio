@@ -13,7 +13,7 @@ Project and personal content: `src/content.ts`. Canvas coordinates and zoom: `sr
 
 Private prelive: https://pisuhand.tail92e670.ts.net:10000 (Tailscale required).
 
-Commit changes on `prelive`, then run `npm run deploy:prelive`. This builds the site, uploads a separate release to the always-on pisuhand VPS over SSH and rsync, and atomically switches the private preview. Tailscale Serve handles HTTPS and persists across VPS restarts. The studio link points to its matching private preview at https://pisuhand.tail92e670.ts.net:8443.
+Commit changes on `prelive`, then run `npm run deploy:prelive`. This builds a clean archive of the commit with locked dependencies, uploads a separate release to the always-on pisuhand VPS over SSH and rsync, and atomically switches the private preview. Tailscale Serve handles HTTPS and persists across VPS restarts. The studio link points to its matching private preview at https://pisuhand.tail92e670.ts.net:8443.
 
 The preview's `/deployment.json` records its full Git revision. Previous releases remain in `/srv/augustroosi-prelive/portfolio/releases`. The company repository's `ops/check-prelive.py` verifies both private sites and public-port isolation.
 
