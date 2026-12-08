@@ -22,7 +22,7 @@ const Contact: React.FC = () => {
             </div>
             <div className='grow-1 text-left flex items-center text-[2rem]'>
                 <div className='px-4'>
-                    Meil: <br /> augustroosi@gmail.com
+                    Meil: <br /> august@augustroosi.ee
                 </div>
             </div>
         </main>
