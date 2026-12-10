@@ -202,7 +202,12 @@ function Detail({ card, onClose }: { card: Card; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     dialog.current?.showModal()
-  }, [])
+    const trackOpen = () => window.umami?.track('open-card', { card: card.id })
+    const tracker = document.querySelector('script[data-website-id]')
+    if (window.umami) trackOpen()
+    else tracker?.addEventListener('load', trackOpen, { once: true })
+    return () => tracker?.removeEventListener('load', trackOpen)
+  }, [card.id])
 
   return (
     <dialog ref={dialog} className="detail-dialog" aria-labelledby="detail-title" onClose={onClose} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
@@ -210,7 +215,7 @@ function Detail({ card, onClose }: { card: Card; onClose: () => void }) {
         <header className="detail-header"><span>{card.category}</span><button type="button" onClick={() => dialog.current?.close()}>Sulge <span aria-hidden="true">×</span></button></header>
         <h2 id="detail-title">{card.title}</h2>
         <div className="detail-copy"><p>{card.description}</p>{card.details?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-        {card.url && <a className="detail-link text-link" href={card.url} target={card.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{card.linkLabel}</a>}
+        {card.url && <a className="detail-link text-link" data-umami-event={card.id === 'contact' ? 'contact-email' : 'visit-project-site'} data-umami-event-project={card.id} href={card.url} target={card.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{card.linkLabel}</a>}
         {card.id === 'contact' && <div className="contact-links"><a className="text-link" href="tel:+37253668726">+372 5366 8726</a><a className="text-link" href="https://github.com/August-Roosi" target="_blank" rel="noopener noreferrer">GitHub</a></div>}
         {card.image && <img className={`detail-image detail-image-${card.id}`} src={asset(card.image)} alt={card.title} />}
         {card.gallery?.map((image, index) => <img className="detail-image" src={asset(image)} alt={`${card.title}: ${index === 0 ? 'lisamaterjal' : 'veel materjale'}`} key={image} loading="lazy" />)}

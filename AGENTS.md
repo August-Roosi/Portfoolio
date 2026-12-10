@@ -9,3 +9,4 @@
 - Production is an explicit GitHub Actions dispatch using the full revision from prelive's `/deployment.json`: `gh workflow run deploy.yml --repo August-Roosi/Portfoolio --ref main -f revision=FULL_REVIEWED_SHA`.
 - Production publishes a normal build of that reviewed revision. Prelive builds use private cross-site links; production builds use the public domains.
 - Tailscale Serve must remain tailnet-only. Do not enable Funnel for these previews or expose their ports on a public interface.
+- Analytics: preserve production/prelive profile separation and privacy settings in `vite.config.ts`. `Detail` tracks card opens rather than raw pointer clicks so dragging is not counted. Keep personal identifiers, session recording and heatmaps disabled. Infrastructure and checks are documented in the company repository's `ops/analytics/README.md`.

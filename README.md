@@ -24,3 +24,5 @@ gh workflow run deploy.yml --repo August-Roosi/Portfoolio --ref main -f revision
 ```
 
 Production builds retain the public domains; prelive builds keep cross-site links within Tailscale.
+
+Analytics: self-hosted Umami on pisuhand. The private production dashboard is https://pisuhand.tail92e670.ts.net:10001/share/portfoolio and the separate prelive dashboard is https://pisuhand.tail92e670.ts.net:10001/share/portfoolio-prelive. Both require Tailscale. The tracker records pageviews and card/project/contact actions without cookies or personal identifiers, excludes URL queries/fragments, and respects Do Not Track. Card dragging does not count as opening a card. Session recording and heatmaps are not enabled. Tracking is added only to builds, with different profile IDs for production and prelive. See the company repository's `ops/analytics/README.md` for server setup and verification.
